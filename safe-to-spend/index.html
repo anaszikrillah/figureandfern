@@ -39,7 +39,8 @@ h1,h2,h3{font-family:"Lora",Georgia,serif;font-weight:500;margin:0;color:var(--a
 .topbar h1{font-size:30px}
 .topbar .sub{color:var(--muted);font-size:13px;margin-top:2px}
 .grid{display:grid;gap:16px;position:relative;z-index:1}
-.g2{grid-template-columns:1fr 1fr}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.grid>*{min-width:0}
 .g3{grid-template-columns:repeat(3,1fr)}
 .card{background:var(--card);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);border:1px solid var(--line)}
 .card h3{font-size:18px;margin-bottom:10px}
@@ -123,6 +124,7 @@ input.i:focus,select.i:focus{border-color:var(--head)}
 .mt{margin-top:14px}
 .mt2{margin-top:8px}
 a{color:var(--accent)}
+@media (max-width:1120px){.g2{grid-template-columns:minmax(0,1fr)}.main{max-width:720px}}
 @media (max-width:860px){
   .side{display:none}
   .main{padding:18px 14px 110px}
