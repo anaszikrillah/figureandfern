@@ -65,7 +65,7 @@ h1,h2,h3{font-family:"Lora",Georgia,serif;font-weight:500;margin:0;color:var(--a
 .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--muted);font-weight:600;white-space:nowrap}
 .pill.good{color:var(--good)}
 .pill.warn{background:var(--clay);color:#fff}
-.btn{border:0;border-radius:12px;padding:10px 16px;background:var(--accent);color:var(--onaccent);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn{white-space:nowrap;border:0;border-radius:12px;padding:10px 16px;background:var(--accent);color:var(--onaccent);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px;justify-content:center}
 .btn.ghost{background:var(--card2);color:var(--accent)}
 .btn.line{background:none;border:1.5px solid var(--line);color:var(--ink)}
 .btn.danger{background:none;color:var(--bad);border:1.5px solid var(--line)}
@@ -679,8 +679,8 @@ if (typeof module !== 'undefined') module.exports = L;
     var tot = { pay: L.sum(Y.rows, function (r) { return r.pay; }), bills: L.sum(Y.rows, function (r) { return r.bills; }), savings: L.sum(Y.rows, function (r) { return r.savings; }), spent: L.sum(Y.rows, function (r) { return r.spent; }), left: L.sum(Y.rows, function (r) { return r.left; }) };
     var h = top('Year ' + y, Y.rows.length + ' paydays this year', '<div class="pnav"><button class="icon-btn" data-act="yprev">‹</button><button class="icon-btn" data-act="ynext">›</button></div>');
     h += '<div class="card"><h3>Pay vs where it went</h3>' + chart(Y.months) + '<div class="legend"><span><i style="background:var(--fern)"></i>Pay</span><span><i style="background:var(--accent)"></i>Bills</span><span><i style="background:var(--clay)"></i>Savings</span><span><i style="background:var(--fern2)"></i>Spent</span></div></div>';
-    h += '<div class="card mt"><h3>Every paycheck</h3><div style="overflow-x:auto"><table class="table"><tr><th>Payday</th><th>Pay</th><th>Bills</th><th>Savings</th><th class="hide-m">Spent</th><th>Left</th><th></th></tr>';
-    h += Y.rows.map(function (r) { return '<tr class="' + (r.p.start === cp.start ? 'cur' : '') + '"><td>' + dt(r.p.start) + '</td><td>' + money(r.pay, true) + '</td><td>' + money(r.bills, true) + '</td><td>' + money(r.savings, true) + '</td><td class="hide-m">' + money(r.spent, true) + '</td><td class="' + (r.left < 0 ? 'neg' : '') + '"><b>' + money(r.left, true) + '</b></td><td>' + (r.extra ? '<span class="flag">Extra paycheck</span>' : '') + '</td></tr>'; }).join('');
+    h += '<div class="card mt"><h3>Every paycheck</h3><div style="overflow-x:auto"><table class="table"><tr><th>Payday</th><th>Pay</th><th>Bills</th><th class="hide-m">Savings</th><th class="hide-m">Spent</th><th>Left</th><th></th></tr>';
+    h += Y.rows.map(function (r) { return '<tr class="' + (r.p.start === cp.start ? 'cur' : '') + '"><td>' + dt(r.p.start) + '</td><td>' + money(r.pay, true) + '</td><td>' + money(r.bills, true) + '</td><td class="hide-m">' + money(r.savings, true) + '</td><td class="hide-m">' + money(r.spent, true) + '</td><td class="' + (r.left < 0 ? 'neg' : '') + '"><b>' + money(r.left, true) + '</b></td><td>' + (r.extra ? '<span class="flag">Extra paycheck</span>' : '') + '</td></tr>'; }).join('');
     h += '<tr><td><b>Year</b></td><td><b>' + money(tot.pay, true) + '</b></td><td><b>' + money(tot.bills, true) + '</b></td><td><b>' + money(tot.savings, true) + '</b></td><td class="hide-m"><b>' + money(tot.spent, true) + '</b></td><td><b>' + money(tot.left, true) + '</b></td><td></td></tr></table></div>';
     h += '<div class="small muted mt2">Tap a payday in Settings to change what you were actually paid.</div></div>';
     v.innerHTML = h;
